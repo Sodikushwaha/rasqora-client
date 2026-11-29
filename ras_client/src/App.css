@@ -1,0 +1,897 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Poppins&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Top Navbar */
+.topBarSection {
+  width: 100%;
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 6%;
+  gap: 20px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  flex-wrap: wrap;
+  position: fixed;
+  min-width: 0;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  background-color: #fff;
+}
+
+.companyTitleLink {
+    text-decoration: none;
+}
+
+.companyTitleLink h2 {
+    color: #e23744;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.companyTitleLink:hover {
+    text-decoration: none;
+}
+
+.searchBar {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 440px;
+}
+
+.searchInput {
+  width: 100%;
+  height: 46px;
+  padding: 0 82px 0 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  outline: none;
+  color: #282c3f;
+  background: #f7f7f8;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.searchInput::placeholder {
+  color: #858796;
+}
+
+.searchInput:focus {
+  border-color: #e23744;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(226, 55, 68, 0.12);
+}
+
+.searchButton {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  height: 36px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: #e23744;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.searchButton:hover {
+  background: #bd1e2b;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .topBarSection {
+    padding: 15px 4%;
+    gap: 12px;
+  }
+
+  .searchBar {
+    max-width: none;
+  }
+
+  .landingSection {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .topBarSection {
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .companyTitleLink h2 {
+    font-size: 21px;
+  }
+
+  .userAuth {
+    font-size: 14px;
+  }
+
+  .searchBar {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .itemSection {
+    margin-top: 125px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .landingSection {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .searchInput {
+    height: 42px;
+  }
+
+  .searchButton {
+    top: 4px;
+    height: 34px;
+  }
+}
+
+.itemSection {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 25px 20px;
+  overflow-x: auto;
+  margin-top: 80px;
+}
+
+.gallery {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.gallery img {
+  width: 100px;
+  height: 100px;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f0f0f0;
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.08);
+}
+
+.gallery p {
+  margin-top: 10px;
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .itemSection {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .gallery {
+    flex: 0 0 80px;
+  }
+
+  .gallery img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .gallery p {
+    font-size: 12px;
+  }
+}
+
+/* landingSection */
+.landingSection {
+  padding: 0 clamp(16px, 6vw, 100px);
+}
+
+/* ChainsSections */
+/* 
+.chainsSection {
+  margin: 32px 20px;
+}
+
+.chainsSection h2 {
+  margin-bottom: 16px;
+}
+
+.chainsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.chainCard {
+  overflow: hidden;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.chainCard img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.chainCard h3,
+.chainCard p {
+  padding: 0 12px;
+}
+
+.chainCard h3 {
+  margin-top: 12px;
+}
+
+.chainCard p {
+  margin: 6px 0 12px;
+  color: #666;
+} */
+
+.chainsSection {
+  width: 100%;
+  max-width: 1280px;
+  margin: 35px auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+.chainsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.chainsHeader h2 {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #222;
+}
+
+.chainsHeader p {
+  margin: 5px 0 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.chainArrows {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.chainArrows button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+.chainArrows button:hover {
+  background: #e23744;
+  color: #fff;
+  border-color: #e23744;
+}
+
+.chainsLoading {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #777;
+  font-size: 14px;
+}
+
+.chainsList {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 36px) / 3);
+  gap: 18px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 3px 2px 12px;
+}
+
+.chainsList::-webkit-scrollbar {
+  display: none;
+}
+
+.chainCard {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  scroll-snap-align: start;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.chainCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+}
+
+.chainCard img,
+.chainImagePlaceholder {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.chainImagePlaceholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f5f5;
+  color: #888;
+}
+
+.chainCardContent {
+  padding: 14px;
+}
+
+.chainCard h3 {
+  margin: 0;
+  color: #222;
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.chainCard p {
+  margin: 7px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .chainsSection {
+    padding: 0 16px;
+  }
+
+  .chainsHeader h2 {
+    font-size: 21px;
+  }
+
+  .chainsList {
+    grid-auto-columns: calc((100% - 18px) / 2);
+    gap: 18px;
+  }
+
+  .chainCard img,
+  .chainImagePlaceholder {
+    height: 155px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .chainsSection {
+    padding: 0 12px;
+  }
+
+  .chainsHeader h2 {
+    font-size: 18px;
+  }
+
+  .chainsHeader p {
+    font-size: 12px;
+  }
+
+  .chainArrows {
+    gap: 6px;
+  }
+
+  .chainArrows button {
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+  }
+
+  .chainsList {
+    grid-auto-columns: 80%;
+    gap: 12px;
+  }
+
+  .chainCard img,
+  .chainImagePlaceholder {
+    height: 155px;
+  }
+
+  .chainCardContent {
+    padding: 11px;
+  }
+
+  .chainCard h3 {
+    font-size: 15px;
+  }
+}
+
+/* firmSection */
+.firmSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 20px 0;
+}
+
+.filterButton {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.filterButton button {
+  padding: 8px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 20px;
+  color: #333;
+  background: #fff;
+  cursor: pointer;
+}
+
+.filterButton button:hover,
+.filterButton button.active {
+  border-color: #e23744;
+  color: #fff;
+  background: #e23744;
+}
+
+.firmCard {
+  width: 100%;
+  cursor: pointer;
+}
+
+.firmImageWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.firmImage {
+  width: 100%;
+  height: 220px;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+  border: none;
+  transition: transform 0.3s ease;
+}
+
+.firmCard:hover .firmImage {
+  transform: scale(1.04);
+}
+
+.firmCard h3 {
+  margin: 10px 0 5px;
+  font-size: 18px;
+}
+
+.firmCard p {
+  margin: 5px 0;
+  color: #666;
+}
+
+/* Image placeholder */
+.firmImagePlaceholder {
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2f2f2;
+  color: #777;
+  border-radius: 12px;
+}
+
+.firmOffer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  padding: 30px 12px 10px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  text-transform: capitalize;
+}
+
+.firmOffer p {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 600;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.firmDetails ul li {
+  list-style: none;
+  font-size: small;
+  color: gray;
+}
+.firmDetails {
+  /* border: 1px solid #e70f0f; */
+  margin-top: 10px;
+  /* padding: 20px; */
+}
+
+.firmDetails ul li.firmName {
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Restaurant menu */
+.menuPage {
+  min-height: 100vh;
+  background: #fff;
+  padding: 40px 20px 80px;
+}
+
+.menuContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+/* 
+.homeLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: #e23744;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.homeLink:hover {
+  color: #bd1e2b;
+  text-decoration: underline;
+} */
+
+.restaurantHeaderTitle {
+  margin: 0 0 16px;
+  color: #282c3f;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.restaurantHeader {
+  padding: 0 0 24px;
+  border-bottom: 1px dashed #d9d9d9;
+}
+
+.restaurantHeroImage {
+  display: block;
+  width: 100%;
+  height: 240px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.restaurantHeader h1 {
+  margin: 8px 0 12px;
+  color: #282c3f;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.restaurantOffer {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid #f0c14b;
+  border-radius: 6px;
+  color: #e1a900;
+  background: #fffaf0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.menuSection {
+  margin-top: 26px;
+}
+
+.menuSection h2 {
+  margin-bottom: 4px;
+  color: #282c3f;
+  font-size: 22px;
+}
+
+.menuItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  gap: 28px;
+  padding: 24px 0;
+  border-bottom: 1px solid #e9e9eb;
+}
+
+.menuItemDetails {
+  min-width: 0;
+}
+
+.bestsellerLabel {
+  margin-bottom: 5px;
+  color: #ee9c00;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.menuItem h3 {
+  margin: 0 0 6px;
+  color: #282c3f;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.menuPrice {
+  margin: 0;
+  color: #3e4152;
+  font-size: 15px;
+}
+
+.menuDescription {
+  max-width: 520px;
+  margin: 10px 0 0;
+  color: #686b78;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.menuItemImage {
+  position: relative;
+  width: 118px;
+  height: 96px;
+}
+
+.menuItemImage img,
+.menuImagePlaceholder {
+  width: 118px;
+  height: 96px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f2f2f2;
+}
+
+.addButton {
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  width: 96px;
+  height: 36px;
+  transform: translateX(-50%);
+  border: 1px solid #d4d5d9;
+  border-radius: 6px;
+  color: #60b246;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(40, 44, 63, 0.12);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.link {
+  color: black;
+  text-decoration: none;
+}
+.restaurantHeaderTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: #282c3f;
+  margin-bottom: 20px;
+}
+
+.addButton:hover {
+  box-shadow: 0 4px 12px rgba(40, 44, 63, 0.18);
+}
+
+.menuMessage {
+  margin-top: 24px;
+  color: #686b78;
+}
+
+.menuError {
+  color: #d14a4a;
+}
+
+@media (max-width: 600px) {
+  .menuPage {
+    padding: 24px 16px 60px;
+  }
+
+  .restaurantHeader h1 {
+    font-size: 24px;
+  }
+
+  .restaurantHeaderTitle {
+    font-size: 24px;
+  }
+
+  .restaurantHeroImage {
+    height: 190px;
+  }
+
+  .menuItem {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 14px;
+  }
+
+  .menuItemImage,
+  .menuItemImage img,
+  .menuImagePlaceholder {
+    width: 104px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .firmSection {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .firmSection {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .firmImage,
+  .firmImagePlaceholder {
+    height: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .firmSection {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .firmImage,
+  .firmImagePlaceholder {
+    height: 130px;
+  }
+}
+
+/* Product section */
+
+@media (max-width: 768px) {
+  .landingSection {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topBarSection {
+    padding: 12px 16px;
+  }
+
+  .companyTitleLink h2 {
+    font-size: 21px;
+  }
+
+  .userAuth {
+    font-size: 14px;
+  }
+
+  .itemSection {
+    margin-top: 125px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .landingSection {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .firmSection {
+    gap: 10px;
+  }
+
+  .menuPage {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .menuItem {
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 12px;
+  }
+
+  .menuItemImage,
+  .menuItemImage img,
+  .menuImagePlaceholder {
+    width: 92px;
+    height: 88px;
+  }
+
+  .restaurantHeaderTitle,
+  .restaurantHeader h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .topBarSection {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .companyTitleLink h2 {
+    font-size: 19px;
+  }
+
+  .itemSection {
+    margin-top: 120px;
+  }
+}
