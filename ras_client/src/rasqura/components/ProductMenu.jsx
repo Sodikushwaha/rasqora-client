@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useLocation, useParams, useSearchParams } from "react-router-dom";
 import { API_URL } from "../api";
 import TopBar from "./TopBar";
+import Footer from "./Footer";
 
 const ProductMenu = () => {
   const { firmId } = useParams();
@@ -130,6 +131,7 @@ const ProductMenu = () => {
         </section>
       </div>
     </main>
+    <Footer />
     </>
   );
 };
