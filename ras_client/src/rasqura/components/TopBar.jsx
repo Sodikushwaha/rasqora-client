@@ -1,9 +1,25 @@
-import React from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 
 const TopBar = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const searchQuery = searchParams.get("q") || "";
+  const [customer, setCustomer] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("customer") || "null");
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      setCustomer(JSON.parse(localStorage.getItem("customer") || "null"));
+    } catch {
+      setCustomer(null);
+    }
+  }, [location.pathname]);
 
   const updateSearch = (event) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -25,7 +41,7 @@ const TopBar = () => {
   return (
     <section className="topBarSection">
       <Link to="/" className="companyTitleLink">
-        <h2>RasQura</h2>
+        <h2>RasQora</h2>
       </Link>
       <form className="searchBar" role="search" onSubmit={submitSearch}>
         <input
@@ -39,8 +55,30 @@ const TopBar = () => {
         <button className="searchButton" type="submit">Search</button>
       </form>
 
-      <div className="userAuth">
-        Login/SignUp
+      <div className="customerNavAuth">
+        {customer ? (
+          <>
+            <span className="customerNavGreeting">
+              Hi, {customer.fullName}
+            </span>
+            <button
+              className="customerLogoutButton"
+              type="button"
+              onClick={() => {
+                localStorage.removeItem("customerToken");
+                localStorage.removeItem("customer");
+                setCustomer(null);
+              }}
+            >
+              Sign out
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login">Login</Link>
+            <Link className="customerSignupLink" to="/signup">Sign up</Link>
+          </>
+        )}
       </div>
     </section>
   );

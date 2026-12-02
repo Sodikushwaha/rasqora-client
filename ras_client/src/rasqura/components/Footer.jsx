@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 
 const LINKS = {
-  Company: ["About RasQura", "Careers", "Team", "RasQura One", "RasQura Instamart", "RasQura Genie"],
+  Company: ["About RasQora", "Careers", "Team", "RasQora One", "RasQora Instamart", "RasQora Genie"],
   Contact: ["Help & Support", "Partner with us", "Ride with us"],
   Legal: ["Terms & Conditions", "Cookie Policy", "Privacy Policy", "Investor Relations"],
 };
@@ -47,7 +47,7 @@ export default function Footer() {
         <div className="rq-brand">
           <a href="/" className="rq-logo" aria-label="RasQora home">
             <span className="rq-logo__mark">R</span>
-            <span className="rq-logo__text">RasQura</span>
+            <span className="rq-logo__text">RasQora</span>
           </a>
           <p className="rq-brand__tag">
             Fresh food from the kitchens you love, at your door in minutes.
@@ -103,7 +103,7 @@ export default function Footer() {
 
       {/* Bottom bar */}
       <div className="rq-bottom">
-        <p>© {new Date().getFullYear()} RasQura Technologies Pvt. Ltd.</p>
+        <p>© {new Date().getFullYear()} RasQora Technologies Pvt. Ltd.</p>
         <ul className="rq-socials">
           {SOCIALS.map((s) => (
             <li key={s.name}>
